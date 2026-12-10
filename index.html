@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Portfolio | Game Trader</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #07080d;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: #6c3cff;
+            filter: blur(180px);
+            opacity: .15;
+            top: -150px;
+            left: -150px;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: #00d9ff;
+            filter: blur(180px);
+            opacity: .10;
+            bottom: -150px;
+            right: -100px;
+            z-index: -1;
+        }
+
+        /* NAVBAR */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(7,8,13,.75);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,.05);
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #8b6cff;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #bbb;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        nav a:hover {
+            color: #8b6cff;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 80px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 9px 17px;
+            border: 1px solid #684cff;
+            border-radius: 30px;
+            color: #a99aff;
+            margin-bottom: 25px;
+            background: rgba(104,76,255,.08);
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 7vw, 85px);
+            line-height: 1;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #8266ff;
+        }
+
+        .hero p {
+            color: #aaa;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin-bottom: 35px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 14px 25px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .primary {
+            background: #7254ff;
+            color: white;
+            box-shadow: 0 0 25px rgba(114,84,255,.3);
+        }
+
+        .primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 35px rgba(114,84,255,.6);
+        }
+
+        .secondary {
+            border: 1px solid #333;
+            color: white;
+        }
+
+        .secondary:hover {
+            border-color: #7254ff;
+            color: #a99aff;
+        }
+
+        /* SECTION */
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            margin-bottom: 50px;
+        }
+
+        .section-title small {
+            color: #8065ff;
+            letter-spacing: 2px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            margin-top: 10px;
+        }
+
+        /* ABOUT */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: #aaa;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-card {
+            padding: 35px;
+            border: 1px solid #24242d;
+            background: rgba(255,255,255,.025);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.25);
+        }
+
+        .about-card h3 {
+            color: #927dff;
+            margin-bottom: 20px;
+        }
+
+        .about-card p {
+            color: #aaa;
+            line-height: 1.7;
+        }
+
+        /* STATS */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 20px;
+        }
+
+        .stat {
+            padding: 30px;
+            background: rgba(255,255,255,.025);
+            border: 1px solid #24242d;
+            border-radius: 18px;
+            text-align: center;
+            transition: .3s;
+        }
+
+        .stat:hover {
+            transform: translateY(-7px);
+            border-color: #7254ff;
+        }
+
+        .stat h3 {
+            font-size: 38px;
+            color: #8c73ff;
+        }
+
+        .stat p {
+            color: #999;
+            margin-top: 8px;
+        }
+
+        /* SERVICES */
+        .services {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .service {
+            padding: 35px;
+            border-radius: 20px;
+            background: linear-gradient(145deg,#11121a,#0b0c11);
+            border: 1px solid #24242d;
+            transition: .3s;
+        }
+
+        .service:hover {
+            transform: translateY(-8px);
+            border-color: #7254ff;
+            box-shadow: 0 15px 40px rgba(114,84,255,.1);
+        }
+
+        .icon {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .service h3 {
+            margin-bottom: 12px;
+        }
+
+        .service p {
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* EXPERIENCE */
+        .timeline {
+            max-width: 850px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 0 0 45px 35px;
+            border-left: 2px solid #302b4b;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #8065ff;
+            box-shadow: 0 0 15px #8065ff;
+        }
+
+        .timeline-item h3 {
+            margin-bottom: 8px;
+        }
+
+        .timeline-item span {
+            color: #8065ff;
+            font-size: 14px;
+        }
+
+        .timeline-item p {
+            margin-top: 12px;
+            color: #999;
+            line-height: 1.7;
+        }
+
+        /* PORTFOLIO */
+        .portfolio {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .project {
+            min-height: 220px;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background:
+                linear-gradient(transparent,rgba(0,0,0,.9)),
+                linear-gradient(135deg,#171329,#111827);
+            border: 1px solid #292936;
+            transition: .3s;
+        }
+
+        .project:hover {
+            transform: scale(1.02);
+            border-color: #7254ff;
+        }
+
+        .project small {
+            color: #927dff;
+        }
+
+        .project h3 {
+            margin: 8px 0;
+        }
+
+        .project p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* CONTACT */
+        .contact {
+            text-align: center;
+            padding: 120px 8%;
+        }
+
+        .contact h2 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        .contact p {
+            color: #999;
+            margin-bottom: 30px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #202029;
+            color: #777;
+        }
+
+        /* ANIMATION */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: 1s;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+        @media(max-width: 800px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                padding-top: 130px;
+            }
+
+            .about,
+            .services,
+            .portfolio {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2,1fr);
+            }
+
+            .hero h1 {
+                font-size: 50px;
+            }
+
+            .contact h2 {
+                font-size: 35px;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 70px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">GAME<span>TRADER</span></div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#services">Layanan</a></li>
+        <li><a href="#experience">Pengalaman</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+    </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero" id="home">
+
+    <div class="hero-content reveal">
+
+        <div class="badge">
+            🎮 Game Trader & Digital Entrepreneur
+        </div>
+
+        <h1>
+            Jual Beli Game<br>
+            <span>Dengan Profesional.</span>
+        </h1>
+
+        <p>
+            Saya berpengalaman dalam jual beli game dan akun game digital,
+            membantu mencari, menjual, dan memperdagangkan aset game
+            dengan proses yang aman, transparan, dan terpercaya.
+        </p>
+
+        <div class="buttons">
+            <a href="#portfolio" class="btn primary">
+                Lihat Portfolio
+            </a>
+
+            <a href="#contact" class="btn secondary">
+                Hubungi Saya
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+
+    <div class="section-title reveal">
+        <small>ABOUT ME</small>
+        <h2>Tentang Saya</h2>
+    </div>
+
+    <div class="about">
+
+        <div class="about-text reveal">
+
+            <p>
+                Saya memiliki pengalaman dalam dunia jual beli game,
+                khususnya dalam transaksi akun dan aset digital game.
+            </p>
+
+            <p>
+                Saya terbiasa melakukan pengecekan akun, negosiasi harga,
+                mencari peluang transaksi, serta menjaga komunikasi
+                dengan pembeli maupun penjual.
+            </p>
+
+            <p>
+                Bagi saya, kepercayaan dan keamanan transaksi merupakan
+                hal utama dalam membangun hubungan jangka panjang.
+            </p>
+
+        </div>
+
+        <div class="about-card reveal">
+
+            <h3>🎮 My Expertise</h3>
+
+            <p>
+                • Game Account Trading<br><br>
+                • Digital Game Marketplace<br><br>
+                • Negotiation & Pricing<br><br>
+                • Account Checking<br><br>
+                • Customer Communication<br><br>
+                • Digital Asset Trading
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- STATS -->
+<section>
+
+    <div class="section-title reveal">
+        <small>MY JOURNEY</small>
+        <h2>Pengalaman Dalam Angka</h2>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat reveal">
+            <h3>50+</h3>
+            <p>Transaksi</p>
+        </div>
+
+        <div class="stat reveal">
+            <h3>3+</h3>
+            <p>Tahun Pengalaman</p>
+        </div>
+
+        <div class="stat reveal">
+            <h3>30+</h3>
+            <p>Customer</p>
+        </div>
+
+        <div class="stat reveal">
+            <h3>95%</h3>
+            <p>Customer Puas</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES -->
+<section id="services">
+
+    <div class="section-title reveal">
+        <small>WHAT I DO</small>
+        <h2>Layanan</h2>
+    </div>
+
+    <div class="services">
+
+        <div class="service reveal">
+            <div class="icon">🎮</div>
+            <h3>Jual Akun Game</h3>
+            <p>
+                Menawarkan akun game dengan informasi
+                yang jelas dan transparan kepada calon pembeli.
+            </p>
+        </div>
+
+        <div class="service reveal">
+            <div class="icon">💰</div>
+            <h3>Beli Akun Game</h3>
+            <p>
+                Mencari akun game sesuai kebutuhan dan
+                melakukan pengecekan sebelum transaksi.
+            </p>
+        </div>
+
+        <div class="service reveal">
+            <div class="icon">🤝</div>
+            <h3>Negosiasi</h3>
+            <p>
+                Membantu menemukan harga yang sesuai
+                melalui proses negosiasi yang profesional.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+
+    <div class="section-title reveal">
+        <small>EXPERIENCE</small>
+        <h2>Perjalanan Saya</h2>
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-item reveal">
+            <span>2023 — Sekarang</span>
+            <h3>Memulai Jual Beli Game</h3>
+            <p>
+                Mulai mengenal dunia marketplace game dan
+                melakukan transaksi akun game secara online.
+            </p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <span>Pengembangan</span>
+            <h3>Membangun Kepercayaan Customer</h3>
+            <p>
+                Mengembangkan kemampuan komunikasi, negosiasi,
+                pengecekan akun, dan pelayanan kepada customer.
+            </p>
+        </div>
+
+        <div class="timeline-item reveal">
+            <span>Sekarang</span>
+            <h3>Game Trader</h3>
+            <p>
+                Terus mengembangkan pengalaman dalam perdagangan
+                aset digital dan dunia game.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+
+    <div class="section-title reveal">
+        <small>MY WORK</small>
+        <h2>Portfolio Transaksi</h2>
+    </div>
+
+    <div class="portfolio">
+
+        <div class="project reveal">
+            <small>TRANSACTION #01</small>
+            <h3>Game Account Trading</h3>
+            <p>
+                Proses jual beli akun game dengan
+                pengecekan data dan detail akun.
+            </p>
+        </div>
+
+        <div class="project reveal">
+            <small>TRANSACTION #02</small>
+            <h3>Account Marketplace</h3>
+            <p>
+                Membantu menemukan akun sesuai budget
+                dan kebutuhan pembeli.
+            </p>
+        </div>
+
+        <div class="project reveal">
+            <small>TRANSACTION #03</small>
+            <h3>Digital Asset Trading</h3>
+            <p>
+                Perdagangan aset digital game dengan
+                komunikasi dan negosiasi harga.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="reveal">
+
+        <small>LET'S CONNECT</small>
+
+        <h2>
+            Punya Game Untuk<br>
+            Dijual atau Dicari?
+        </h2>
+
+        <p>
+            Hubungi saya untuk berdiskusi mengenai
+            jual beli game dan aset digital.
+        </p>
+
+        <!-- GANTI NOMOR WHATSAPP DI BAWAH -->
+        <a
+            href="https://wa.me/6281234567890"
+            class="btn primary"
+            target="_blank">
+            💬 Hubungi via WhatsApp
+        </a>
+
+    </div>
+
+</section>
+
+
+<footer>
+    © 2026 GameTrader. All Rights Reserved.
+</footer>
+
+
+<script>
+
+    /* SCROLL ANIMATION */
+
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealOnScroll() {
+
+        reveals.forEach(element => {
+
+            const windowHeight = window.innerHeight;
+            const elementTop = element.getBoundingClientRect().top;
+
+            if (elementTop < windowHeight - 100) {
+                element.classList.add("active");
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+
+    revealOnScroll();
+
+
+    /* NUMBER ANIMATION */
+
+    const stats = document.querySelectorAll(".stat h3");
+
+    stats.forEach(stat => {
+
+        let target = parseInt(stat.innerText);
+        let number = 0;
+
+        const interval = setInterval(() => {
+
+            number++;
+
+            if (number >= target) {
+                number = target;
+                clearInterval(interval);
+            }
+
+            if (stat.innerText.includes("%")) {
+                stat.innerText = number + "%";
+            } else if (stat.innerText.includes("+")) {
+                stat.innerText = number + "+";
+            } else {
+                stat.innerText = number;
+            }
+
+        }, 30);
+
+    });
+
+</script>
+
+</body>
+  </html>
